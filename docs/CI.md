@@ -24,7 +24,7 @@ State applied in GitHub (Settings → Branches → classic branch protection):
 
 - Require a pull request before merging, 0 required approvals (the repository has a single maintainer, so requiring approvals would block every merge).
 - Require status check `merge-check` to pass.
-- Do not require branches to be up to date before merging: PRs are not forced to rebase on every merge to `main`. A real conflict still has to be resolved before merging.
+- Require branches to be up to date before merging (`strict`): a PR is tested against the latest `main` before it can merge. Two PRs that are green on their own can still break `main` together (for example one renames a function the other uses); this catches it. The cost is one click on "Update branch" and a new CI run.
 - Do not allow bypassing the rules: this includes administrators, so the owner cannot merge a red PR either.
 - Force pushes and branch deletion are disallowed.
 
