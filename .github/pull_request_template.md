@@ -1,15 +1,17 @@
-# Description
-<!-- What does this PR deliver, and why? -->
+<!-- What does this PR deliver, and why? One or two sentences. -->
 
-# Related issues
-<!-- "Closes #N" for the issue this PR resolves. Add "Refs #30" if it touches the README. -->
+Closes #
 
-# Changes
-<!-- Summarize what was changed. -->
+<!-- Add "Refs #30" if it touches the README. No issue? Delete the "Closes" line. -->
+
+### Changes
+
 - 
 
-# Evidence
-<!-- Screenshots or a short video for UI changes. Write "N/A" for config, docs or CI. -->
+### Evidence
 
-# What I learned
-<!-- Optional: short notes to curate into the README at the end of the release. Delete this section if empty. -->
+<!-- Screenshots or a short video for UI changes. Delete this section if there are none. -->
+
+### What I learned
+
+<!-- Notes to curate into the README at the end of the release. Delete this section if empty. -->

@@ -40,7 +40,7 @@ Notes:
 
 | Category | Issue | Core idea |
 |---|---|---|
-| Existing | #10 PR template | Description, Related issues, Changes, Evidence and an optional "What I learned". The `pr-reviewer` agent checks the done criteria on request, instead of a manual checklist. |
+| Existing | #10 PR template | A short description and the issue it closes, then Changes, with Evidence and "What I learned" only when they apply. The `pr-reviewer` agent checks the done criteria on request, instead of a manual checklist. |
 | Existing | #28 Clean up home page and handle API failures | Remove debugging leftovers, check `response.ok`, minimal fallback instead of a 500, fix `Daily.time` typing. |
 | Existing | #29 Harden CI quality gates | `merge-check` already runs test, lint and build. Make it deterministic and protect `main` (PR and status check required). |
 | Existing | #30 Project README (living document) | Adapted Frontend Mentor template, filled progressively every release. Includes `.env.example` and run-locally instructions. |
