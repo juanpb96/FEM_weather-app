@@ -2,11 +2,21 @@ name: Merge check for pull requests
 
 on:
   pull_request:
-    types: ["opened", "reopened", "edited", "synchronize", "ready_for_review"]
+    branches: ["main"]
+    types: ["opened", "reopened", "synchronize", "ready_for_review"]
+
+permissions:
+  contents: read
+
+# A new push to the same PR cancels the run that is still in progress.
+concurrency:
+  group: merge-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
   merge-check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Checkout
@@ -19,17 +29,13 @@ jobs:
           cache: "npm"
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Run tests
-        run: npm test
+        run: npx vitest run
 
       - name: Review Code Quality
         run: npm run lint
 
       - name: Run build
         run: npm run build
-
-      - name: The job has failed
-        if: ${{ failure() }}
-        run: echo "::error::Pull Request cannot be merged due to failed checks." && exit
